@@ -2,140 +2,73 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Unlock BD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram Video Unlock BD</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0f19;color:#f1f5f9;font-family:Arial,sans-serif}
-header{position:sticky;top:0;background:#111827;border-bottom:1px solid #263244;padding:15px;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.logo{font-size:19px;font-weight:bold}
-.nav button{background:transparent;color:#cbd5e1;border:0;padding:10px 8px;font-size:14px}
-.nav button.active{color:#34d399}
-.container{padding:18px}
-h2{font-size:20px}
-.panel{background:#151b29;border:1px solid #273244;border-radius:18px;padding:18px;margin-bottom:20px}
-.adbox{background:#0c101b;border:1px solid #252e40;border-radius:14px;padding:15px;margin:12px 0}
-.adbox p{color:#94a3b8;font-size:13px}
-.actions{display:flex;gap:10px}
-.btn{padding:12px;border-radius:12px;cursor:pointer;font-size:14px;flex:1}
-.watch{background:#272e3b;color:white;border:0}
-.verify{background:transparent;color:white;border:1px solid #30394b}
-.title{font-weight:bold;font-size:17px}
-.progress{color:#facc15;font-size:14px}
-.grid{display:flex;flex-direction:column;gap:14px}
-.video-card{display:flex;gap:12px;padding:14px;border:1px solid #263244;border-radius:16px;background:#111722;cursor:pointer}
-.video-card.selected{border-color:#10b981}
-.thumb{width:120px;min-width:120px;height:95px;border-radius:12px;background:#263244;display:flex;align-items:center;justify-content:center;font-size:30px}
-.info{flex:1}
-.info h3{font-size:16px;margin:4px 0 8px}
-.info p{color:#94a3b8;font-size:13px;margin:5px 0}
-.info .progress{margin-top:10px}
-.hidden{display:none}
-.notice{color:#94a3b8;font-size:13px;line-height:1.7}
-input{width:100%;padding:12px;border-radius:10px;background:#111827;color:white;border:1px solid #334155;margin:8px 0}
-footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151e35;padding:22px;text-align:center}
+h1{color:#42d9ff;font-size:25px}
+main{padding:18px}
+.card{background:#17233c;padding:20px;border-radius:16px;margin:15px 0}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#168bfa;color:white;font-size:16px;font-weight:bold;margin-top:12px}
+.small{color:#aab8d0;font-size:14px}
+.progress{background:#303c55;border-radius:20px;height:12px;overflow:hidden}
+#bar{background:#20d6a0;width:0;height:100%}
+.video{background:#080d18;padding:25px;text-align:center;border-radius:12px}
 </style>
 </head>
 <body>
 <header>
-<div class="nav">
-<div class="logo">🔥 Video Unlock BD</div>
-<button class="active" onclick="showTab('home',this)">হোম</button>
-<button onclick="showTab('videos',this)">ভিডিওসমূহ</button>
-<button onclick="showTab('admin',this)">♙ অ্যাডমিন</button>
-</div>
+<h1>🎬 Video Unlock BD</h1>
+<p>Watch Ads • Unlock Videos</p>
 </header>
-<main class="container">
-<section id="home">
-<div class="panel">
-<h2>🎬 ভিডিও আনলক ডেমো</h2>
-<p class="notice">ভিডিও দেখতে বিজ্ঞাপনের প্রগ্রেস ও আনলক সিস্টেমের ডেমো এখানে দেখানো হবে।</p>
-<div class="adbox">
-<div class="title">🛡 Watch Ad 1</div>
-<p>বিজ্ঞাপন ১ দেখুন</p>
-<p>Demo Ad Provider</p>
-<div class="actions">
-<button class="btn watch" onclick="adInfo()">▷ Watch Ad 1</button>
-<button class="btn verify" onclick="verifyInfo()">♧ Verify</button>
+<main>
+<div class="card">
+<h3>👤 Welcome User</h3>
+<p>💰 Balance: <b id="balance">৳0.00</b></p>
+<p class="small">আপনার ভিডিও আনলক করার অগ্রগতি</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="count">0 / 3 Ads Completed</p>
 </div>
+
+<div class="card">
+<h3>🔒 Premium Video</h3>
+<div class="video" id="video">
+🔐 ভিডিওটি লক করা আছে
+<p class="small">৩টি বিজ্ঞাপন সম্পন্ন করুন</p>
 </div>
-<div class="adbox">
-<div class="title">🛡 Watch Ad 2</div>
-<p>বিজ্ঞাপন ২ দেখুন</p>
-<p>Demo Ad Provider</p>
-<div class="actions">
-<button class="btn watch" onclick="adInfo()">▷ Watch Ad 2</button>
-<button class="btn verify" onclick="verifyInfo()">♧ Verify</button>
+<button onclick="watchAd()">📺 বিজ্ঞাপন দেখুন (ডেমো)</button>
 </div>
+
+<div class="card">
+<h3>💳 My Balance</h3>
+<h2 id="money">৳0.00</h2>
+<button onclick="alert('Withdrawal system will be connected later')">Withdraw</button>
 </div>
-<div class="adbox">
-<div class="title">🛡 Watch Ad 3</div>
-<p>বিজ্ঞাপন ৩ দেখুন</p>
-<p>Demo Ad Provider</p>
-<div class="actions">
-<button class="btn watch" onclick="adInfo()">▷ Watch Ad 3</button>
-<button class="btn verify" onclick="verifyInfo()">♧ Verify</button>
+
+<div class="card">
+<h3>📢 Support</h3>
+<p class="small">Telegram Video Unlock BD</p>
 </div>
-</div>
-</div>
-</section>
-<section id="videos" class="hidden">
-<h2>সকল ভিডিও তালিকা</h2>
-<div class="grid">
-<div class="video-card" onclick="selectVideo(this)">
-<div class="thumb">🌃</div>
-<div class="info">
-<h3>ঢাকা নাইট সিনেমা: শহরের অজানা গল্প (HD)</h3>
-<p>Documentary · 14:20</p>
-<div class="progress">0/3 বিজ্ঞাপন</div>
-</div>
-</div>
-<div class="video-card" onclick="selectVideo(this)">
-<div class="thumb">🎥</div>
-<div class="info">
-<h3>প্রো ভিডিও এডিটিং ও কালার গ্রেডিং মাস্টারক্লাস</h3>
-<p>Tutorial · 22:15</p>
-<div class="progress">0/3 বিজ্ঞাপন</div>
-</div>
-</div>
-<div class="video-card" onclick="selectVideo(this)">
-<div class="thumb">🌿</div>
-<div class="info">
-<h3>সিলেটের সবুজ চা বাগান ও ভোরের কুয়াশা (4K)</h3>
-<p>Travel · 09:50</p>
-<div class="progress">0/3 বিজ্ঞাপন</div>
-</div>
-</div>
-</div>
-</section>
-<section id="admin" class="hidden">
-<div class="panel">
-<h2>♙ অ্যাডমিন প্যানেল</h2>
-<p class="notice">এটি শুধু প্রাথমিক অ্যাডমিন ডিজাইন। এখানে এখনো লগইন বা সার্ভার নিরাপত্তা যুক্ত করা হয়নি।</p>
-<label>ভিডিওর নাম</label>
-<input placeholder="ভিডিওর নাম লিখুন">
-<label>ভিডিও URL</label>
-<input placeholder="ভিডিও লিংক লিখুন">
-<button class="btn watch" onclick="adminInfo()">ভিডিও যোগ করুন</button>
-</div>
-</section>
 </main>
-<footer>Video Unlock BD · Demo Version</footer>
+
 <script>
-function showTab(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+let completed=0;
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function watchAd(){
+if(completed>=3)return;
+alert("এটি শুধু ডেমো। আসল বিজ্ঞাপন এখনো যুক্ত হয়নি।");
+completed++;
+document.getElementById("count").innerText=completed+" / 3 Ads Completed";
+document.getElementById("bar").style.width=(completed/3*100)+"%";
+if(completed===3){
+document.getElementById("video").innerHTML="🔓 ভিডিও আনলক হয়েছে!<p>আসল ভিডিও সার্ভার থেকে যুক্ত করতে হবে।</p>";
 }
-function adInfo(){alert('এটি ডেমো বাটন। আসল বিজ্ঞাপন প্রদানকারী যুক্ত করা হয়নি।');}
-function verifyInfo(){alert('এখনো বিজ্ঞাপন যাচাই ব্যবস্থা যুক্ত করা হয়নি।');}
-function selectVideo(card){
-document.querySelectorAll('.video-card').forEach(c=>c.classList.remove('selected'));
-card.classList.add('selected');
 }
-function adminInfo(){alert('ভিডিও যোগ করার জন্য নিরাপদ সার্ভার ও অ্যাডমিন লগইন প্রয়োজন।');}
 </script>
 </body>
-  </html>
+</html>
