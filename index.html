@@ -9,64 +9,112 @@
 body{
   margin:0;
   font-family:Arial,sans-serif;
+  background:#08111f;
+  color:#f8fafc;
+}
+header{
+  padding:25px 15px;
+  text-align:center;
+  background:linear-gradient(135deg,#0f172a,#075985);
+}
+header h1{color:#38bdf8;margin:0 0 10px}
+header p{color:#dbeafe;margin:0}
+.container{max-width:850px;margin:auto;padding:18px}
+.card{
+  background:#162235;
+  padding:20px;
+  border-radius:16px;
+  margin:18px 0;
+  border:1px solid #26364d;
+}
+h2{margin-top:0}
+button{
+  border:0;
+  border-radius:10px;
+  padding:13px 18px;
+  background:#0ea5e9;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:disabled{opacity:.5}
+.video-item{
+  padding:15px;
+  background:#223149;
+  border-radius:12px;
+  margin:12px 0;
+}
+.adbox{
+  padding:25px;
+  background:#26364d;
+  border-radius:12px;
+  text-align:center;
+  color:#cbd5e1;
+}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #475569;
+  margin:10px 0;
   background:#0f172a;
   color:white;
 }
-header{
-  background:#111827;
-  padding:18px;
-  text-align:center;
-  border-bottom:1px solid #334155;
+video{
+  width:100%;
+  border-radius:12px;
+  background:black;
 }
-header h1{color:#38bdf8;margin:0}
-header p{color:#cbd5e1}
-.container{padding:20px;max-width:700px;margin:auto}
-.card{
-  background:#1e293b;
-  padding:20px;
-  border-radius:14px;
-  margin-bottom:20px;
-}
-button{
-  background:#0ea5e9;
-  color:white;
-  padding:12px 20px;
-  border:none;
-  border-radius:8px;
-  font-size:16px;
-}
-.ad{
-  background:#334155;
-  padding:25px;
-  text-align:center;
-  border-radius:10px;
-  color:#cbd5e1;
-}
-footer{text-align:center;color:#94a3b8;padding:20px}
+.hidden{display:none}
+.small{color:#94a3b8;font-size:14px}
+footer{text-align:center;padding:25px;color:#94a3b8}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Video Unlock BD</h1>
-<p>Welcome to Video Unlock BD</p>
+<h1>🎬 Video Unlock BD</h1>
+<p>ভিডিও দেখুন সহজেই</p>
 </header>
 
 <div class="container">
 
 <div class="card">
-<h2>🎬 ভিডিও সেকশন</h2>
-<p>আমাদের ভিডিও দেখতে এখানে আসুন।</p>
-<button onclick="alert('ভিডিও শীঘ্রই যুক্ত করা হবে!')">
-ভিডিও দেখুন
-</button>
+<h2>📺 ভিডিও তালিকা</h2>
+<div class="video-item">
+<h3>ভিডিও ১</h3>
+<p>ভিডিওটি দেখতে আনলক করুন।</p>
+<button onclick="startUnlock()">ভিডিও আনলক করুন</button>
+</div>
+</div>
+
+<div class="card hidden" id="unlockBox">
+<h2 id="adTitle">বিজ্ঞাপন সেকশন</h2>
+<div class="adbox" id="adContent">
+Demo Advertisement Slot 1
+</div>
+<p id="adMessage">পরবর্তী ধাপে যেতে বোতামে চাপ দিন।</p>
+<button id="nextAd" onclick="nextStep()">পরবর্তী</button>
+<p class="small">
+এটি পরীক্ষামূলক বিজ্ঞাপন ইন্টারফেস।
+</p>
+</div>
+
+<div class="card hidden" id="videoBox">
+<h2>▶️ আপনার ভিডিও</h2>
+<video id="player" controls playsinline></video>
+<p id="videoMessage"></p>
 </div>
 
 <div class="card">
 <h2>📢 বিজ্ঞাপন</h2>
-<div class="ad">
-Advertisement Space
+<div class="adbox">
+বিজ্ঞাপন প্রদর্শনের জায়গা
 </div>
+<p class="small">
+অনুমোদিত বিজ্ঞাপন নেটওয়ার্ক যুক্ত করার জায়গা।
+</p>
 </div>
 
 <div class="card">
@@ -79,6 +127,60 @@ Advertisement Space
 <footer>
 © 2026 Video Unlock BD
 </footer>
+
+<script>
+let step=0;
+
+function startUnlock(){
+  step=1;
+  document.getElementById("unlockBox").classList.remove("hidden");
+  document.getElementById("videoBox").classList.add("hidden");
+  showStep();
+  document.getElementById("unlockBox").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function showStep(){
+  const content=document.getElementById("adContent");
+  const title=document.getElementById("adTitle");
+  const message=document.getElementById("adMessage");
+  const button=document.getElementById("nextAd");
+
+  if(step<=3){
+    title.innerText="বিজ্ঞাপন "+step+" / 3";
+    content.innerText="Demo Advertisement Slot "+step;
+    message.innerText="এটি একটি পরীক্ষামূলক বিজ্ঞাপন স্লট।";
+    button.innerText=step===3?"ভিডিও চালু করুন":"পরবর্তী বিজ্ঞাপন";
+  }
+}
+
+function nextStep(){
+  if(step<3){
+    step++;
+    showStep();
+  }else{
+    openVideo();
+  }
+}
+
+function openVideo(){
+  document.getElementById("unlockBox").classList.add("hidden");
+  document.getElementById("videoBox").classList.remove("hidden");
+
+  const player=document.getElementById("player");
+
+  // নিজের অনুমোদিত ভিডিও লিংক এখানে বসাবেন
+  player.src="";
+
+  document.getElementById("videoMessage").innerText=
+    "এখানে ভিডিও লিংক যুক্ত করলে ভিডিও চালানো যাবে।";
+
+  document.getElementById("videoBox").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+</script>
 
 </body>
 </html>
