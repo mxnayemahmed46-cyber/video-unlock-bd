@@ -2,73 +2,83 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telegram Video Unlock BD</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Unlock BD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{background:#151e35;padding:22px;text-align:center}
-h1{color:#42d9ff;font-size:25px}
-main{padding:18px}
-.card{background:#17233c;padding:20px;border-radius:16px;margin:15px 0}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#168bfa;color:white;font-size:16px;font-weight:bold;margin-top:12px}
-.small{color:#aab8d0;font-size:14px}
-.progress{background:#303c55;border-radius:20px;height:12px;overflow:hidden}
-#bar{background:#20d6a0;width:0;height:100%}
-.video{background:#080d18;padding:25px;text-align:center;border-radius:12px}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f172a;
+  color:white;
+}
+header{
+  background:#111827;
+  padding:18px;
+  text-align:center;
+  border-bottom:1px solid #334155;
+}
+header h1{color:#38bdf8;margin:0}
+header p{color:#cbd5e1}
+.container{padding:20px;max-width:700px;margin:auto}
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:20px;
+}
+button{
+  background:#0ea5e9;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+.ad{
+  background:#334155;
+  padding:25px;
+  text-align:center;
+  border-radius:10px;
+  color:#cbd5e1;
+}
+footer{text-align:center;color:#94a3b8;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎬 Video Unlock BD</h1>
-<p>Watch Ads • Unlock Videos</p>
+<h1>Video Unlock BD</h1>
+<p>Welcome to Video Unlock BD</p>
 </header>
-<main>
-<div class="card">
-<h3>👤 Welcome User</h3>
-<p>💰 Balance: <b id="balance">৳0.00</b></p>
-<p class="small">আপনার ভিডিও আনলক করার অগ্রগতি</p>
-<div class="progress"><div id="bar"></div></div>
-<p id="count">0 / 3 Ads Completed</p>
-</div>
+
+<div class="container">
 
 <div class="card">
-<h3>🔒 Premium Video</h3>
-<div class="video" id="video">
-🔐 ভিডিওটি লক করা আছে
-<p class="small">৩টি বিজ্ঞাপন সম্পন্ন করুন</p>
-</div>
-<button onclick="watchAd()">📺 বিজ্ঞাপন দেখুন (ডেমো)</button>
+<h2>🎬 ভিডিও সেকশন</h2>
+<p>আমাদের ভিডিও দেখতে এখানে আসুন।</p>
+<button onclick="alert('ভিডিও শীঘ্রই যুক্ত করা হবে!')">
+ভিডিও দেখুন
+</button>
 </div>
 
 <div class="card">
-<h3>💳 My Balance</h3>
-<h2 id="money">৳0.00</h2>
-<button onclick="alert('Withdrawal system will be connected later')">Withdraw</button>
+<h2>📢 বিজ্ঞাপন</h2>
+<div class="ad">
+Advertisement Space
+</div>
 </div>
 
 <div class="card">
-<h3>📢 Support</h3>
-<p class="small">Telegram Video Unlock BD</p>
+<h2>ℹ️ আমাদের সম্পর্কে</h2>
+<p>Video Unlock BD ওয়েবসাইটে আপনাকে স্বাগতম।</p>
 </div>
-</main>
 
-<script>
-let completed=0;
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+</div>
 
-function watchAd(){
-if(completed>=3)return;
-alert("এটি শুধু ডেমো। আসল বিজ্ঞাপন এখনো যুক্ত হয়নি।");
-completed++;
-document.getElementById("count").innerText=completed+" / 3 Ads Completed";
-document.getElementById("bar").style.width=(completed/3*100)+"%";
-if(completed===3){
-document.getElementById("video").innerHTML="🔓 ভিডিও আনলক হয়েছে!<p>আসল ভিডিও সার্ভার থেকে যুক্ত করতে হবে।</p>";
-}
-}
-</script>
+<footer>
+© 2026 Video Unlock BD
+</footer>
+
 </body>
 </html>
